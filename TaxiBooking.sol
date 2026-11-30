@@ -40,4 +40,13 @@ function completeJourney() public {
 
 status = BookingStatus.Completed;
 }
+function confirmArrival() public {
+    require(status == BookingStatus.Completed, "Journey is not completed");
+    require(msg.sender == passenger, "Only the passenger can confirm arrival");
+
+    status = BookingStatus.Confirmed;
+
+    (bool success, ) = payable(driver).call{value: fare}("");
+    require(success, "Payment failed");
+}
 }

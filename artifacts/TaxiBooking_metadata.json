@@ -27,6 +27,13 @@
 			},
 			{
 				"inputs": [],
+				"name": "confirmArrival",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
 				"name": "driver",
 				"outputs": [
 					{
@@ -106,11 +113,11 @@
 	},
 	"sources": {
 		"TaxiBooking.sol": {
-			"keccak256": "0xcd6eb8fdae1f1fe96fdb49892c20a5519c6b648cd50619d91172adb5b827f634",
+			"keccak256": "0x0fe3b6b1715a739de9f1d58476ae2728f01f101907347608f46a8253ceee4bb7",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://7def374b252e7926d714c7ae00093277cb960f0206c62044de77793c4fbcdc9b",
-				"dweb:/ipfs/QmQ8UjvAyUhBEdY7MKdzYn3PLhLLCLf9zfp1FoaTCSp7Ay"
+				"bzz-raw://843873220a7db5d6845ba96efc269d3226ce3b569afbea658330eab8b2a23bc3",
+				"dweb:/ipfs/Qmcxd6w4M62aGyRDnPDqizitDuACoAENvUa1R9Xh8aJWn6"
 			]
 		}
 	},
