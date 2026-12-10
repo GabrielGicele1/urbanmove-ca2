@@ -1,0 +1,55 @@
+from web3 import Web3
+
+import json
+
+w3 = Web3(Web3.HTTPProvider("http://127.0.0.1:8545"))
+
+if w3.is_connected():
+    print("Connected to Ganache successfully!")
+else:
+    print("Connection failed.")
+
+    contract_address = "0xBa9d5938DF36765c27017397B23E16e2E00640fC"
+
+with open("contract_abi.json", "r") as file:
+    abi = json.load(file)
+
+contract = w3.eth.contract(
+    address=Web3.to_checksum_address(contract_address),
+    abi=abi
+)
+
+print("Smart contract connected!")
+print("Contract address:", contract.address)
+
+passenger = w3.eth.accounts[0]
+driver = w3.eth.accounts[1]
+
+def book_taxi():
+    fare = float(input("Enter fare in ETH: "))
+
+    tx_hash = contract.functions.bookTaxi(driver).transact({
+        "from": passenger,
+        "value": w3.to_wei(fare, "ether")
+    })
+
+    w3.eth.wait_for_transaction_receipt(tx_hash)
+    print("Taxi booked successfully!")
+
+
+def complete_journey():
+    tx_hash = contract.functions.completeJourney().transact({
+        "from": driver
+    })
+
+    w3.eth.wait_for_transaction_receipt(tx_hash)
+    print("Journey completed successfully!")
+
+
+def confirm_arrival():
+    tx_hash = contract.functions.confirmArrival().transact({
+        "from": passenger
+    })
+
+    w3.eth.wait_for_transaction_receipt(tx_hash)
+    print("Arrival confirmed. Payment released!")
