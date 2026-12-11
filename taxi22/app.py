@@ -82,4 +82,41 @@ def execute_action(action):
     try:
         action()
     except Exception as error:
-        print("Operation failed:", error)    
+        print("Operation failed:", error)
+
+def main():
+    while True:
+        print("\n===== UrbanMove Taxi Services =====")
+        print("1. Book a taxi")
+        print("2. Complete journey")
+        print("3. Confirm arrival")
+        print("4. Check booking status")
+        print("5. Check account balances")
+        print("6. Exit")
+
+        choice = input("Select an option: ")
+
+        if choice == "1":
+            execute_action(book_taxi)
+
+        elif choice == "2":
+            execute_action(complete_journey)
+
+        elif choice == "3":
+            execute_action(confirm_arrival)
+
+        elif choice == "4":
+            execute_action(check_status)
+
+        elif choice == "5":
+            execute_action(check_balances)
+
+        elif choice == "6":
+            print("Goodbye!")
+            break
+
+        else:
+            print("Invalid option. Please try again.")
+
+if __name__ == "__main__":
+    main()    
