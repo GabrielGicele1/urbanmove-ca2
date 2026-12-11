@@ -53,3 +53,33 @@ def confirm_arrival():
 
     w3.eth.wait_for_transaction_receipt(tx_hash)
     print("Arrival confirmed. Payment released!")
+
+def check_status():
+    status = contract.functions.status().call()
+
+    statuses = {
+        0: "Available",
+        1: "Booked",
+        2: "Completed",
+        3: "Confirmed"
+    }
+
+    print("Journey status:", statuses.get(status, "Unknown"))
+
+
+def check_balances():
+    passenger_balance = w3.eth.get_balance(passenger)
+    driver_balance = w3.eth.get_balance(driver)
+    contract_balance = w3.eth.get_balance(contract.address)
+
+    print("\n===== Account Balances =====")
+    print("Passenger:", w3.from_wei(passenger_balance, "ether"), "ETH")
+    print("Driver:", w3.from_wei(driver_balance, "ether"), "ETH")
+    print("Contract:", w3.from_wei(contract_balance, "ether"), "ETH")
+
+
+def execute_action(action):
+    try:
+        action()
+    except Exception as error:
+        print("Operation failed:", error)    
